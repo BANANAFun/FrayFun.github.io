@@ -47,11 +47,19 @@ n = len(scenes)
 wsum = sum(s["w"] for s in scenes)
 k = (TOTAL + (n - 1) * XF) / wsum
 t = 0.0
-for s in scenes:
-    s["dur"] = s["w"] * k
-    s["t0"] = t
-    s["t1"] = t + s["dur"]
-    t = s["t1"] - XF
+if HAS_VOICE and all("at" in s for s in scenes):
+    # склейки по таймингам слов озвучки
+    for i_, s in enumerate(scenes):
+        s["t0"] = 0.0 if i_ == 0 else s["at"] + VOICE_START - XF / 2
+    for i_, s in enumerate(scenes):
+        s["t1"] = scenes[i_ + 1]["t0"] + XF if i_ + 1 < n else TOTAL + 0.1
+        s["dur"] = s["t1"] - s["t0"]
+else:
+    for s in scenes:
+        s["dur"] = s["w"] * k
+        s["t0"] = t
+        s["t1"] = t + s["dur"]
+        t = s["t1"] - XF
 NFRAMES = int(round(TOTAL * FPS))
 
 SUBS = []
@@ -292,7 +300,7 @@ def main():
         fc = "[1:a]volume=0.8[m];[2:a]volume=0.9[s];[m][s]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]"
     cmd += ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-t", f"{TOTAL:.3f}",
             "-c:v", "libx264", "-preset", "medium" if not DRAFT else "veryfast",
-            "-crf", "18" if not DRAFT else "26", "-pix_fmt", "yuv420p",
+            "-crf", "20" if not DRAFT else "26", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with Pool(os.cpu_count()) as pool:
