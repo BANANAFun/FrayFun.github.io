@@ -22,7 +22,8 @@ W, H = PLAN["size"]
 if DRAFT:
     W, H = W // 2, H // 2
 XF = PLAN["xfade"]
-VOICE = next((p for p in (os.path.join(ROOT, "zvuk", "golos.mp3"),
+VOICE = next((p for p in (os.path.join(ROOT, "zvuk", "golos_final.wav"),
+                          os.path.join(ROOT, "zvuk", "golos.mp3"),
               os.path.join(ROOT, "..", "zvuk", "golos.mp3")) if os.path.exists(p)),
              os.path.join(ROOT, "zvuk", "golos.mp3"))
 OUT_DIR = os.path.join(ROOT, "out")
@@ -287,20 +288,28 @@ def main():
     sfx_path, mus_path = build_audio()
     name = "draft.mp4" if DRAFT else "capsule_short.mp4"
     out = os.path.join(OUT_DIR, name)
-    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-           "-r", str(FPS), "-i", "-", "-i", mus_path, "-i", sfx_path]
+    # 1) отдельно сводим звук в wav нужной длины
+    mix_path = os.path.join(TMP, "mix.wav")
+    acmd = ["ffmpeg", "-y", "-v", "error", "-i", mus_path, "-i", sfx_path]
     if HAS_VOICE:
-        cmd += ["-i", VOICE]
-        fc = (f"[3:a]adelay={int(VOICE_START*1000)}|{int(VOICE_START*1000)},aresample={SR},"
-              f"loudnorm=I=-16:TP=-1.5:LRA=7,asplit=2[v][vk];"
-              f"[1:a]volume=0.55[m0];[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[m];"
-              f"[2:a]volume=0.9[s];[v][m][s]amix=inputs=3:normalize=0:duration=first,"
-              f"alimiter=limit=0.95[a]")
+        d = int(VOICE_START * 1000)
+        acmd += ["-i", VOICE]
+        fc = (f"[2:a]aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=9,aresample={SR},"
+              f"adelay={d}|{d},apad,asplit=2[v][vk];"
+              f"[0:a]volume=0.55[m0];[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=500[m];"
+              f"[1:a]volume=0.9[s];[v][m][s]amix=inputs=3:normalize=0:duration=longest,"
+              f"alimiter=limit=0.95,atrim=0:{TOTAL:.3f},afade=t=out:st={TOTAL-0.5:.3f}:d=0.5[a]")
     else:
-        fc = "[1:a]volume=0.8[m];[2:a]volume=0.9[s];[m][s]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]"
+        fc = "[0:a]volume=0.8[m];[1:a]volume=0.9[s];[m][s]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]"
+    subprocess.check_call(acmd + ["-filter_complex", fc, "-map", "[a]", "-ar", str(SR), mix_path])
+    print(f"звук: {probe_dur(mix_path):.2f} c")
+    # 2) видео + готовый звук
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-", "-i", mix_path]
+    fc = "[1:a]anull[a]"
     cmd += ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-t", f"{TOTAL:.3f}",
             "-c:v", "libx264", "-preset", "medium" if not DRAFT else "veryfast",
-            "-crf", "20" if not DRAFT else "26", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p",
+            "-crf", "20" if not DRAFT else "26", "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with Pool(os.cpu_count()) as pool:
