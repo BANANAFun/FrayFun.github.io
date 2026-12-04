@@ -9,10 +9,9 @@ import json, os, subprocess
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 Z = os.path.join(ROOT, "zvuk")
-TEMPO = 0.96            # 4% медленнее, высота голоса не меняется
-PAUSE = {".": 0.28, "?": 0.38, "…": 0.4, ":": 0.12, ",": 0.0, "—": 0.12}
-EXTRA = {"сейчас?": 0.35, "тубус.": 0.2, "золота.": 0.25, "письмо.": 0.3,
-         "строгий.": 0.15, "да?": 0.2, "мастерке.": 0.4, "ответа.": 0.25}
+TEMPO = 1.0             # новый голос уже с живым темпом
+PAUSE = {}
+EXTRA = {}
 
 words = json.load(open(os.path.join(Z, "words.json")))
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -23,7 +22,7 @@ cuts = []  # (время в исходнике, длина паузы)
 for i, (w, s, e) in enumerate(words[:-1]):
     p = PAUSE.get(w[-1], 0) + EXTRA.get(w, 0)
     if words[i + 1][0] == "—":
-        p = max(p, PAUSE["—"])
+        p = max(p, PAUSE.get("—", 0))
     if p > 0:
         nxt = words[i + 1][1]
         cuts.append(((e + nxt) / 2, p))
