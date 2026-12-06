@@ -108,7 +108,7 @@ KZ = S.KZ
 DED_POS = (V((-0.65, 11.55, KZ)), 148)
 PAR_POS = (V((0.55, 11.35, KZ)), 212)
 place(ded, [(1, *DED_POS)])
-place(par, [(1, *PAR_POS), (sp("I_parenWin")[0], V((0.42, 10.62, KZ)), 8), (sp("M_parenDoubt")[0], *PAR_POS),
+place(par, [(1, *PAR_POS), (sp("I_parenWin")[0], V((0.33, 10.6, KZ)), 0), (sp("M_parenDoubt")[0], *PAR_POS),
             (sp("R_catSleep")[0], V((0.95, 11.0, KZ)), 200)])
 
 # говорение: открытие рта по слогам
@@ -139,7 +139,7 @@ C.face_track(ded, [(1, "neutral", 1), (LF(2), "doubt", 6), (WF(2, "Сегодн�
 # --- позы парня
 C.walk_cycle(par, 1, LF(2) - 10, period=14)   # бег на месте
 C.pose_track(par, [
-    (LF(1) + 40, "excited", 6), (LF(2) - 6, "stand", 8), (WF(2, "Смотри"), "stand", 1),
+    (LF(2) - 6, "stand", 8), (WF(2, "Смотри"), "stand", 1),
     (sp("I_parenWin")[0], "lean", 0), (WF(6, "дыма"), "surprise", 6),
     (sp("M_parenDoubt")[0], "hips", 0), (WF(9, "чисто"), "shrug", 6),
     (sp("P_parenGym")[0], "think", 0), (WF(12, "бегаем"), "explain", 8),
@@ -246,8 +246,8 @@ for c_, ex in TW["cars"][2:3]:
 for f in range(kb - 3, kb + 15, 2):
     car0.location.z = 0.03 * ((f // 2) % 2); car0.keyframe_insert("location", frame=f)
 # пар над чаем
-FX.steam("Steam0", K["mugs"][1], spans(["E_mug", "A_parenHook", "B_dedCU"]), coll=fogC, n=10, scale=0.025, height=0.3, seed=2)
-FX.steam("Steam1", K["mugs"][0], spans(["E_mug", "A_parenHook", "B_dedCU"]), coll=fogC, n=8, scale=0.022, height=0.28, seed=3)
+FX.steam("Steam0", K["mugs"][1], spans(["E_mug", "A_parenHook", "B_dedCU"]), coll=fogC, n=18, scale=0.011, height=0.26, seed=2)
+FX.steam("Steam1", K["mugs"][0], spans(["E_mug", "A_parenHook", "B_dedCU"]), coll=fogC, n=14, scale=0.01, height=0.24, seed=3)
 
 # ---------------- ИНВЕРСИЯ: слои + крышка ----------------
 f0F = sp("F_lowSun")[0]; f0G = sp("G_lid")[0]
@@ -371,6 +371,10 @@ for s_ in (-1, 1):
     T.outline(T.capsule("Thumb%d" % s_, 0.012, 0.05, T.toon("Skin_Ded", C.SKIN), parent=ph, loc=(s_ * 0.045, 0.004, -0.02), rot=(0, D(-30 * s_), 0)), 0.003)
 T.outline(T.box("HoldHand", (0.09, 0.03, 0.08), (0, 0.025, -0.05), T.toon("Skin_Ded", C.SKIN), bevel=0.02, parent=ph), 0.003)
 T.vis(ph, [sp("Q2_phoneCU")], TOTAL)
+hp_ = T.box("DedPhone", (0.075, 0.15, 0.012), (0, -0.06, -0.11), T.toon("PhoneBody", (0.12, 0.12, 0.16)), bevel=0.008, parent=ded.wr["R"])
+T.outline(hp_, 0.003)
+T.box("DedPhoneScr", (0.066, 0.138, 0.003), (0, -0.06, -0.104), T.glow("ScreenBG", (0.95, 0.96, 1.0), 1.4), parent=ded.wr["R"])
+T.vis(hp_, [sp("Q1_dedPhone")], TOTAL); T.vis(bpy.data.objects["DedPhoneScr"], [sp("Q1_dedPhone")], TOTAL)
 # Zzz над спящим котом
 r0, r1 = sp("R_catSleep")
 zm = T.glow("Zcol", (0.7, 0.85, 1.0), 2.0)
@@ -421,7 +425,7 @@ d0, d1 = sp("D_townUp")
 CAMS["D_townUp"] = cam("CamD", [(d0, (-8, 7, 6), V((1, -16, 5))), (d1, (-9, 8, 12), V((1, -16, 9)))], 22, fstop=0, shake=0.3)
 e0, e1 = sp("E_mug")
 mug = K["mugs"][1]
-CAMS["E_mug"] = cam("CamE", [(e0, mug + V((0.3, 0.35, 0.12)), mug + V((0, 0, 0.08))), (e1, mug + V((0.22, 0.27, 0.1)), mug + V((0, 0, 0.14)))], 60, fstop=2.0, shake=0.2)
+CAMS["E_mug"] = cam("CamE", [(e0, mug + V((-0.3, -0.28, 0.26)), mug + V((0, 0, 0.06))), (e1, mug + V((-0.24, -0.22, 0.22)), mug + V((0, 0, 0.12)))], 60, fstop=2.0, shake=0.2)
 f0, f1 = sp("F_lowSun")
 CAMS["F_lowSun"] = cam("CamF", [(f0, (-6, 8.5, 15), V((0, -40, 4))), (f1, (4, 8.5, 14), V((0, -40, 3)))], 22, fstop=0, shake=0.2)
 g0_, g1_ = sp("G_lid")
@@ -429,16 +433,16 @@ CAMS["G_lid"] = cam("CamG", [(g0_, (-34, 9, 7), V((0, -18, 9))), (g1_, (-36, 11,
 h0, h1 = sp("H_roofs")
 CAMS["H_roofs"] = cam("CamH", [(h0, (-12, -6, 6.5), V((-6, -13, 6.5))), (h1, (-4.5, -6.5, 7.0), V((-2.5, -14, 7.2)))], 30, fstop=0, shake=0.5)
 i0, i1 = sp("I_parenWin")
-CAMS["I_parenWin"] = cam("CamI", [(i0, (-0.75, 10.5, KZ + 1.62), V((0.42, 10.62, KZ + 1.66))), (i1, (-0.55, 10.55, KZ + 1.64), V((0.42, 10.62, KZ + 1.68)))], 38, fstop=2.8, shake=0.4)
+CAMS["I_parenWin"] = cam("CamI", [(i0, (0.36, 9.35, KZ + 1.45), V((0.3, 10.6, KZ + 1.5))), (i1, (0.36, 9.6, KZ + 1.52), V((0.3, 10.6, KZ + 1.58)))], 30, fstop=2.8, shake=0.4)
 j0, j1 = sp("J1_stack")
-CAMS["J1_stack"] = cam("CamJ1", [(j0, (6, -17, 1.6), V((18, -30, 3))), (j1, (6.5, -17.5, 2.0), V((18, -30, 14)))], 24, fstop=0, shake=0.4)
+CAMS["J1_stack"] = cam("CamJ1", [(j0, (25.5, -25.5, 1.8), V((17, -31, 4))), (j1, (25.0, -25.2, 2.0), V((18, -30, 12.5)))], 22, fstop=0, shake=0.4)
 j20, j21 = sp("J2_houses")
-CAMS["J2_houses"] = cam("CamJ2", [(j20, (-10, -6.0, 2.2), V((-8, -11, 2.0))), (j21, (-4, -6.2, 2.4), V((-2, -12, 3.0)))], 28, fstop=0, shake=0.4)
+CAMS["J2_houses"] = cam("CamJ2", [(j20, (-10, -3.5, 3.4), V((-7, -12, 2.8))), (j21, (-4, -3.8, 3.7), V((-1, -12.5, 3.4)))], 26, fstop=0, shake=0.4)
 k0, k1 = sp("K_car")
 CAMS["K_car"] = cam("CamK", [(k0, (0.6, 1.2, 1.2), V((-2.6, 4.9, 0.85))), (k1, (0.2, 1.8, 1.15), V((-2.7, 4.8, 0.8)))], [(k0, 26), (kb - 2, 28), (kb + 6, 50), (k1, 52)], fstop=0, shake=0.6)
 CAMS["L_timelapse"] = cam("CamL", [(l0, (-15, 7.5, 3), V((0, -14, 5))), (l1, (-12.5, 5.5, 3.3), V((0, -14, 5.5)))], 22, fstop=0, shake=0.1)
 m0, m1 = sp("M_parenDoubt")
-CAMS["M_parenDoubt"] = cam("CamM", [(m0, (1.0, 12.35, KZ + 0.95), phd), (m1, (0.85, 12.2, KZ + 1.0), phd)], 32, fstop=3.2, shake=0.4)
+CAMS["M_parenDoubt"] = cam("CamM", [(m0, (1.05, 12.6, KZ + 1.45), phd + V((0, 0, -0.1))), (m1, (0.9, 12.4, KZ + 1.5), phd + V((0, 0, -0.05)))], 34, fstop=3.2, shake=0.4)
 n0, n1 = sp("N_summer")
 nup = WF(10, "Но")
 CAMS["N_summer"] = cam("CamN", [(n0, (-6, 2.5, 2.4), V((2, -12, 3))), (nup, (-2.5, 2.5, 2.6), V((2, -12, 4))), (n1, (-1.5, 2.5, 3.0), V((4, -16, 14)))], 24, fstop=0, shake=0.3)

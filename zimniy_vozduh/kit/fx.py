@@ -69,8 +69,9 @@ def _puff_pos(o, age, M, dx, dy, size, grow):
     if age > 0.85: s *= max(0.001, (1 - age) / 0.15)
     if kind == "up":
         z = o.z + rise * age
-        sway = 1.6 * age
-        return V((o.x + dx * sway + 4.0 * age * age * M.get("drift", 0.6), o.y + dy * sway, z)), s
+        k = min(1.0, rise / 10.0)
+        sway = 1.6 * age * k
+        return V((o.x + dx * sway + 4.0 * age * age * M.get("drift", 0.6) * k, o.y + dy * sway, z)), s
     if kind == "lid":
         H = M["lid_z"] - 0.6 * size * grow
         h = H - o.z

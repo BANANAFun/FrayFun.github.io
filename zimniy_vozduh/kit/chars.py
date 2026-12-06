@@ -283,11 +283,12 @@ def walk_cycle(c, f0, f1, period=16):
         s = 1 if ph == 0 else -1
         c.hp["L"].rotation_euler = (D(-25 * s), 0, 0); c.hp["R"].rotation_euler = (D(25 * s), 0, 0)
         c.kn["L"].rotation_euler = (D(10 if s > 0 else 35), 0, 0); c.kn["R"].rotation_euler = (D(35 if s > 0 else 10), 0, 0)
-        c.sh["L"].rotation_euler = (D(20 * s), D(-6), 0); c.sh["R"].rotation_euler = (D(-20 * s), D(6), 0)
-        for j in list(c.hp.values()) + list(c.kn.values()) + list(c.sh.values()):
+        c.sh["L"].rotation_euler = (D(35 * s), D(-10), 0); c.sh["R"].rotation_euler = (D(-35 * s), D(10), 0)
+        c.el["L"].rotation_euler = (D(-85), 0, 0); c.el["R"].rotation_euler = (D(-85), 0, 0)
+        for j in list(c.hp.values()) + list(c.kn.values()) + list(c.sh.values()) + list(c.el.values()):
             j.keyframe_insert("rotation_euler", frame=f)
         c.hips.location.z = c.hipz; c.hips.keyframe_insert("location", frame=f)
-        c.hips.location.z = c.hipz + 0.025; c.hips.keyframe_insert("location", frame=f + period // 4)
+        c.hips.location.z = c.hipz + 0.05; c.hips.keyframe_insert("location", frame=f + period // 4)
 
 # ---------- лицо ----------
 EXPR = {  # lid (угол века: -40 открыт, 88 закрыт), brow (высота, наклон°), mouth shape-keys
