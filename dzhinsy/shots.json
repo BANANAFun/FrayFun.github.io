@@ -1,0 +1,97 @@
+{
+ "style": "warm detailed 2D classic hand-drawn animation film still, 1990s feature animation look, painterly detailed background, soft golden light, rich warm colors, clean ink outlines, expressive cartoon faces, cinematic composition, vertical frame",
+ "negative": "photo, realistic, 3d render, anime, text, letters, watermark, logo, signature, blurry, deformed hands, extra fingers, ugly, lowres, cigarette, alcohol, blood",
+ "ded": "kind old grandfather professor, white short beard and white hair, round gold glasses, brown wool vest over light blue shirt, rolled sleeves, big friendly nose",
+ "paren": "19 year old guy, messy dark brown hair, mustard yellow hoodie, blue jeans, slim, expressive face",
+ "room": "cozy grandfather's study, wooden bookshelves, old globe, green lamp, plants, warm afternoon window light",
+ "shots": [
+  [
+   "s01",
+   "{paren} holding up his blue jeans and pointing angrily at the tiny watch pocket, annoyed shouting face, in {room}, medium shot"
+  ],
+  [
+   "s02",
+   "{ded} sitting in an armchair in {room}, raising one eyebrow with a calm sly smile, medium close-up"
+  ],
+  [
+   "s03",
+   "extreme close-up of {paren}'s hand trying to push a smartphone into the tiny watch pocket of blue jeans, the phone does not fit, cartoon"
+  ],
+  [
+   "s04",
+   "{ded} standing up and pointing to the window with a mysterious smile, {paren} looking surprised, in {room}, wide shot, magical golden dust in the air"
+  ],
+  [
+   "s05",
+   "wide view of an 1870s small American western town street, wooden storefronts, dirt road, horses and wagons, mountains in the distance, sunny"
+  ],
+  [
+   "s06",
+   "1870s tailor shop interior, a woman in a long 19th century dress talking to a bearded tailor Jacob Davis with measuring tape around his neck, bolts of canvas and denim fabric, warm light"
+  ],
+  [
+   "s07",
+   "old map of Europe, glowing marker on the city of Riga, old 19th century Riga street with church spires in the background, Russian Empire era, warm painterly"
+  ],
+  [
+   "s08",
+   "close-up of a wooden tailor's table with shiny copper rivets, leather straps and a horse blanket, tools, warm lamp light"
+  ],
+  [
+   "s09",
+   "close-up of the tailor's hands hammering a shiny copper rivet onto the corner of a pocket of heavy blue work trousers, small sparkles"
+  ],
+  [
+   "s10",
+   "the tailor in 1870s workshop writing a letter with a quill pen by candlelight, empty coin purse on the table, thoughtful"
+  ],
+  [
+   "s11",
+   "busy 1870s San Francisco street with a dry goods store, horse carriages, crates of fabric, sunny harbor in the distance"
+  ],
+  [
+   "s12",
+   "two 19th century businessmen shaking hands over an official patent document with a red wax seal, gold light, celebratory"
+  ],
+  [
+   "s13",
+   "pair of 1870s blue denim work overalls with copper rivets displayed on a wooden table like a treasure, glowing, warm light"
+  ],
+  [
+   "s14",
+   "{paren} frowning skeptically with arms crossed, close-up, {room}"
+  ],
+  [
+   "s15",
+   "1870s gold miners in a mountain mine entrance with lanterns and pickaxes, wearing blue denim work trousers, one checks a pocket watch on a chain, warm"
+  ],
+  [
+   "s16",
+   "1870s railroad workers next to a steam locomotive, a conductor looking at his golden pocket watch, smoke and sunlight"
+  ],
+  [
+   "s17",
+   "extreme close-up of a golden pocket watch sliding into the small watch pocket of old blue denim jeans, copper rivets, sunlight glint"
+  ],
+  [
+   "s18",
+   "1940s American factory, women workers sewing jeans on sewing machines, a pile of copper rivets being collected into a crate for the war effort, warm light"
+  ],
+  [
+   "s19",
+   "{paren} looking down at the tiny pocket of his jeans with a confused funny face, in {room}, close-up"
+  ],
+  [
+   "s20",
+   "{ded} laughing kindly with a twinkle in his eye, holding an old pocket watch on a chain, in {room}, medium close-up"
+  ],
+  [
+   "s21",
+   "{ded} and {paren} standing together in {room}, {ded} pointing at the viewer with a friendly smile, {paren} smiling, medium shot"
+  ],
+  [
+   "s22",
+   "close-up of {ded} pointing his finger straight at the viewer with a warm wise smile, in {room}"
+  ]
+ ]
+}
