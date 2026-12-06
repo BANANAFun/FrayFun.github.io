@@ -35,6 +35,7 @@ def smoke_source(name, origin, modes, frames, n=12, life=90, size=0.5, grow=3.0,
             mo = ob.modifiers.new("Outline", "SOLIDIFY"); mo.thickness = 0.04; mo.offset = 1; mo.use_flip_normals = True; mo.material_offset = 1
         off = i * life / n
         dx, dy = rnd.uniform(-1, 1), rnd.uniform(-1, 1)
+        szk = rnd.uniform(0.7, 1.35)
         spin = rnd.uniform(-1, 1)
         ob.hide_render = True; ob.keyframe_insert("hide_render", frame=1)
         for (f0, f1) in frames:
@@ -44,7 +45,7 @@ def smoke_source(name, origin, modes, frames, n=12, life=90, size=0.5, grow=3.0,
             for f in range(f0, f1 + 1, step):
                 age = ((f + off + seed * 13) % life) / life   # 0..1
                 M = modes(f)
-                p, s = _puff_pos(origin, age, M, dx, dy, size, grow)
+                p, s = _puff_pos(origin, age, M, dx, dy, size * szk, grow)
                 if prev_age is not None and age < prev_age:
                     # «перерождение»: прыжок скрыт нулевым размером
                     ob.scale = (0.001,) * 3; ob.keyframe_insert("scale", frame=f - 1)
@@ -68,8 +69,8 @@ def _puff_pos(o, age, M, dx, dy, size, grow):
     if age > 0.85: s *= max(0.001, (1 - age) / 0.15)
     if kind == "up":
         z = o.z + rise * age
-        sway = 0.8 * age * age
-        return V((o.x + dx * sway + 1.5 * age * M.get("drift", 0.4), o.y + dy * sway, z)), s
+        sway = 1.6 * age
+        return V((o.x + dx * sway + 4.0 * age * age * M.get("drift", 0.6), o.y + dy * sway, z)), s
     if kind == "lid":
         H = M["lid_z"] - 0.6 * size * grow
         h = H - o.z
@@ -81,7 +82,7 @@ def _puff_pos(o, age, M, dx, dy, size, grow):
             r = extra * rise * 1.6
             z = H - extra * 3.0 * M.get("sink", 0.6)
         ang = math.atan2(dy, dx)
-        return V((o.x + math.cos(ang) * (r + 0.3 * age), o.y + math.sin(ang) * (r + 0.3 * age), z)), s * (1.0 + (0.4 if t_up >= 1 else 0))
+        return V((o.x + math.cos(ang) * (r + 0.3 * age), o.y + math.sin(ang) * (r + 0.3 * age), z)), s * (1.0 + (0.15 if t_up >= 1 else 0))
     if kind == "wind":
         w = M.get("wind", V((1, 0, 0)))
         z = o.z + rise * 0.35 * age
@@ -163,7 +164,7 @@ def lid(name, R=26.0, coll=None):
     # полоски-блики
     tc = N.new("ShaderNodeTexCoord"); wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 1.2; wv.bands_direction = "DIAGONAL"
     gm.node_tree.links.new(tc.outputs["Object"], wv.inputs["Vector"])
-    gt = N.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.93
+    gt = N.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.975
     gm.node_tree.links.new(wv.outputs[1], gt.inputs[0])
     mx_ = N.new("ShaderNodeMath"); mx_.operation = "MAXIMUM"
     gm.node_tree.links.new(lw.outputs["Facing"], mx_.inputs[0]); gm.node_tree.links.new(gt.outputs[0], mx_.inputs[1])

@@ -68,9 +68,9 @@ def kitchen():
     # батарея (чугунная, рёбра)
     rad = T.toon("Radiator", (0.93, 0.93, 0.9), spec=0.35)
     for i in range(10):
-        r = T.box("K_rad%d" % i, (0.07, 0.12, 0.5), (-0.36 + i * 0.08, KY0 + 0.24, KZ + 0.5), rad, bevel=0.025, coll=C); T.outline(r, 0.004)
-    T.cyl("K_radpipe", 0.02, 0.9, (0, KY0 + 0.24, KZ + 0.8), rad, rot=(0, D(90), 0), coll=C)
-    O["radiator_top"] = V((0, KY0 + 0.24, KZ + 0.76))
+        r = T.box("K_rad%d" % i, (0.07, 0.12, 0.42), (-0.36 + i * 0.08, KY0 + 0.24, KZ + 0.38), rad, bevel=0.025, coll=C); T.outline(r, 0.004)
+    T.cyl("K_radpipe", 0.02, 0.9, (0, KY0 + 0.16, KZ + 0.12), rad, rot=(0, D(90), 0), coll=C)
+    O["radiator_top"] = V((0, KY0 + 0.24, KZ + 0.59))
     # шторы
     cur = T.toon("Curtain", (0.99, 0.82, 0.45), tex="stripes", tex_scale=10, tex_col=(0.95, 0.65, 0.35), spec=0)
     for s in (-1, 1):
@@ -319,7 +319,11 @@ def town():
         s = T.sphere("T_drift%d" % k, rnd.uniform(0.6, 1.6), (p[0], p[1], -0.3), (1.6, 1.0, 0.45), snow, coll=C, seg=16, rings=8)
         O["snow"].append(s)
     # дорожки (асфальт видно летом, зимой — утоптанный снег)
-    T.box("T_path", (3.0, 50, 0.04), (0, -5, 0.01), T.toon("PathSnow", (0.82, 0.86, 0.95), spec=0), coll=C)
+    O["snow"].append(T.box("T_path", (3.0, 50, 0.04), (0, -5, 0.01), T.toon("PathSnow", (0.82, 0.86, 0.95), spec=0), coll=C))
+    O["summer"].append(T.box("T_pathS", (3.0, 50, 0.04), (0, -5, 0.012), T.toon("Asphalt", (0.45, 0.45, 0.5), spec=0), coll=C))
+    for k in range(60):
+        fl = T.sphere("T_flower%d" % k, 0.12, (rnd.uniform(-20, 20), rnd.uniform(-8, 5), 0.1), (1, 1, 0.6), T.toon("FlowerS%d" % (k % 3), [(1, 0.4, 0.5), (1, 0.9, 0.3), (0.95, 0.95, 1)][k % 3]), coll=C, seg=8, rings=4)
+        O["summer"].append(fl)
     # панельный дом (с кухней внутри) — фасад y=10
     panel = T.toon("Panel", (0.82, 0.78, 0.7), tex="checker", tex_scale=0.0, spec=0)
     pan2 = T.toon("PanelLine", (0.7, 0.65, 0.58))
@@ -433,7 +437,7 @@ def town():
     O["snow"] += sman
     cars = []
     for k, (cx, cy, col) in enumerate(((-2.5, 6.5, (0.9, 0.25, 0.2)), (2.5, 6.6, (0.3, 0.5, 0.85)), (7.5, 6.4, (0.95, 0.85, 0.85)), (-8, 6.6, (0.4, 0.7, 0.45)))):
-        r, ex, sn = car("T_car%d" % k, (cx, cy), D(rnd.uniform(-4, 4)), col, C)
+        r, ex, sn = car("T_car%d" % k, (cx, cy), D(180 + rnd.uniform(-4, 4)), col, C)
         cars.append((r, ex)); O["snow"] += sn
     O["cars"] = cars
     # следы лап на снегу

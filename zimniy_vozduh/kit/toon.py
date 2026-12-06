@@ -99,7 +99,7 @@ def globals_group():
     if ng: return ng
     ng = bpy.data.node_groups.new("ToonGlobal", "ShaderNodeTree")
     ng.interface.new_socket("LitMix", in_out="OUTPUT", socket_type="NodeSocketFloat")
-    o = ng.nodes.new("NodeGroupOutput"); v = ng.nodes.new("ShaderNodeValue"); v.name = "LitMix"; v.outputs[0].default_value = 0.6
+    o = ng.nodes.new("NodeGroupOutput"); v = ng.nodes.new("ShaderNodeValue"); v.name = "LitMix"; v.outputs[0].default_value = 0.85
     ng.links.new(v.outputs[0], o.inputs[0])
     return ng
 

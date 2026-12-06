@@ -1,0 +1,237 @@
+{
+ "events": [
+  [
+   "whoosh_b",
+   6.583,
+   0.22
+  ],
+  [
+   "whoosh_a",
+   8.017,
+   0.3
+  ],
+  [
+   "pop",
+   8.767,
+   0.18
+  ],
+  [
+   "whoosh_b",
+   12.1,
+   0.18
+  ],
+  [
+   "whoosh_b",
+   15.495,
+   0.32
+  ],
+  [
+   "whoosh_a",
+   18.679,
+   0.28
+  ],
+  [
+   "riser",
+   18.795,
+   0.3
+  ],
+  [
+   "whoosh_a",
+   20.012,
+   0.38
+  ],
+  [
+   "glass_clang",
+   20.395,
+   0.62
+  ],
+  [
+   "whoosh_b",
+   21.467,
+   0.16
+  ],
+  [
+   "cat_sneeze",
+   25.265,
+   0.55
+  ],
+  [
+   "pop",
+   26.72,
+   0.22
+  ],
+  [
+   "engine_start",
+   32.923,
+   0.42
+  ],
+  [
+   "exhaust_puff",
+   33.793,
+   0.45
+  ],
+  [
+   "pop",
+   33.973,
+   0.14
+  ],
+  [
+   "timelapse_swoosh",
+   35.317,
+   0.42
+  ],
+  [
+   "whoosh_b",
+   40.517,
+   0.25
+  ],
+  [
+   "wind_gust",
+   45.667,
+   0.45
+  ],
+  [
+   "wind_gust",
+   46.467,
+   0.55
+  ],
+  [
+   "whoosh_a",
+   47.117,
+   0.4
+  ],
+  [
+   "notification_ding",
+   53.117,
+   0.38
+  ]
+ ],
+ "beds": [
+  {
+   "name": "room_tone",
+   "start": 0,
+   "end": 6.958,
+   "vol": 0.45,
+   "fade": 0.25
+  },
+  {
+   "name": "clock_tick",
+   "start": 0,
+   "end": 6.958,
+   "vol": 0.15,
+   "fade": 0.25
+  },
+  {
+   "name": "wind_ambience",
+   "start": 6.708,
+   "end": 7.992,
+   "vol": 0.3,
+   "fade": 0.25
+  },
+  {
+   "name": "room_tone",
+   "start": 6.708,
+   "end": 7.992,
+   "vol": 0.3,
+   "fade": 0.25
+  },
+  {
+   "name": "wind_ambience",
+   "start": 7.742,
+   "end": 12.425,
+   "vol": 0.42,
+   "fade": 0.25
+  },
+  {
+   "name": "room_tone",
+   "start": 12.175,
+   "end": 13.558,
+   "vol": 0.45,
+   "fade": 0.25
+  },
+  {
+   "name": "clock_tick",
+   "start": 12.175,
+   "end": 13.558,
+   "vol": 0.15,
+   "fade": 0.25
+  },
+  {
+   "name": "wind_ambience",
+   "start": 13.308,
+   "end": 26.725,
+   "vol": 0.42,
+   "fade": 0.25
+  },
+  {
+   "name": "room_tone",
+   "start": 26.475,
+   "end": 28.458,
+   "vol": 0.45,
+   "fade": 0.25
+  },
+  {
+   "name": "clock_tick",
+   "start": 26.475,
+   "end": 28.458,
+   "vol": 0.15,
+   "fade": 0.25
+  },
+  {
+   "name": "wind_ambience",
+   "start": 28.208,
+   "end": 39.292,
+   "vol": 0.42,
+   "fade": 0.25
+  },
+  {
+   "name": "room_tone",
+   "start": 39.042,
+   "end": 40.892,
+   "vol": 0.45,
+   "fade": 0.25
+  },
+  {
+   "name": "clock_tick",
+   "start": 39.042,
+   "end": 40.892,
+   "vol": 0.15,
+   "fade": 0.25
+  },
+  {
+   "name": "summer_ambience",
+   "start": 40.642,
+   "end": 46.092,
+   "vol": 0.5,
+   "fade": 0.25
+  },
+  {
+   "name": "wind_ambience",
+   "start": 45.842,
+   "end": 49.625,
+   "vol": 0.7,
+   "fade": 0.25
+  },
+  {
+   "name": "room_tone",
+   "start": 49.375,
+   "end": 60.0,
+   "vol": 0.45,
+   "fade": 0.25
+  },
+  {
+   "name": "clock_tick",
+   "start": 49.375,
+   "end": 60.0,
+   "vol": 0.15,
+   "fade": 0.25
+  },
+  {
+   "name": "purr",
+   "start": 56.633,
+   "end": 60.0,
+   "vol": 0.55,
+   "fade": 0.4
+  }
+ ]
+}
