@@ -16,7 +16,7 @@ fc.append("[3:a]aresample=48000,volume=0.5[bed]")
 fc.append("[vo][bed]amix=inputs=2:normalize=0,alimiter=limit=0.89:attack=3:release=80,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")
 V = os.path.join(HERE, 'voice')
 out = os.path.join(os.path.dirname(HERE), '12_deepseek.mp4')
-cmd = ['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(V, 'narr.mp3'), '-i', os.path.join(V, 'gpt.mp3'), '-i', os.path.join(V, 'ds.mp3'), '-i', os.path.join(HERE, 'bed.wav'), '-i', os.path.join(HERE, 'silent.mp4'),
+cmd = ['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(V, 'narr.mp3'), '-i', os.path.join(V, 'gpt.mp3'), '-i', os.path.join(V, 'ds.mp3'), '-i', os.path.join(HERE, 'bed.flac'), '-i', os.path.join(HERE, 'silent.mp4'),
        '-filter_complex', ';'.join(fc), '-map', '4:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
        '-t', str(DUR), '-movflags', '+faststart', out]
 subprocess.run(cmd, check=True)
