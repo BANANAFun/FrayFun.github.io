@@ -104,7 +104,9 @@ export function school() {
   const shelf = group(rg, [W / 2 - 0.45, 0, -2]); box(0.6, 2.4, 2.4, '#a8703f', { parent: shelf, pos: [0, 1.2, 0], outline: 0.02 });
   for (let j = 0; j < 4; j++) for (let i = 0; i < 9; i++) box(0.4, 0.4, 0.14, SHIRTS[(i + j * 3) % 10], { parent: shelf, pos: [-0.12, 0.3 + j * 0.55, -1 + i * 0.24], outline: 0.04 });
   const gl = group(rg, [W / 2 - 0.5, 2.4, 1]); sph(0.3, '#4a90d9', { parent: gl, outline: 0.04 }); cyl(0.03, 0.12, 0.3, '#8b5a3c', { parent: gl, pos: [0, -0.4, 0], outline: 0.05 });
-  const desks = []; for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) desks.push(schoolDesk(rg, [-4.2 + col * 2.6, 0, -1.2 + row * 2.2]));
+  const desks = []; for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) { if (row > 0 && col < 3) continue; desks.push(schoolDesk(rg, [-4.2 + col * 2.6, 0, -1.2 + row * 2.2])); }
+  // парты у окна, по краю класса (не мешают героям)
+  for (let row = 0; row < 2; row++) desks.push(schoolDesk(rg, [-5.6, 0, 0.6 + row * 2.4], Math.PI / 2));
   // учительский стол
   box(2.2, 0.08, 0.9, '#8b5a3c', { parent: rg, pos: [3.6, 0.8, -3.4], outline: 0.03 }); box(2.1, 0.75, 0.8, '#7a4a2c', { parent: rg, pos: [3.6, 0.38, -3.4], outline: 0.02 });
   books(rg, [3.0, 0.84, -3.4], 4, 2); const plant = group(rg, [4.4, 0.84, -3.4]); cyl(0.12, 0.1, 0.2, '#e07a3f', { parent: plant, pos: [0, 0.1, 0], outline: 0.05 }); for (let i = 0; i < 5; i++) { const l = sph(0.1, '#4f9d4a', { parent: plant, pos: [Math.cos(i * 1.3) * 0.08, 0.3 + i * 0.04, Math.sin(i * 1.3) * 0.08], outline: 0.06, seg: 10 }); l.scale.set(0.5, 1.3, 0.5); }
@@ -114,7 +116,7 @@ export function school() {
   const gpt = hero(rg, 'gpt', [-1.8, 0, 1.6], 0.2), ds = hero(rg, 'ds', [5.2, 0, 3.2], -1.57);
   // башня учебников за ДЖИПИ + репетиторы
   const tower = group(rg, [-3.2, 0, 2.6]); for (let k = 0; k < 3; k++) books(tower, [k * 0.55 - 0.55, 0, 0], 22 + k * 4, 10 + k, { w: 0.45 });
-  const tutors = crowd(rg, 12, [-6.4, -2.5, 2.5, 4.6], { seed: 3, scale: 0.42, face: [-1.8, 1.6] });
+  const tutors = []; { const r = rng(3); for (let i = 0; i < 12; i++) { const c = crowd(rg, 1, [0, 0, 0, 0], { seed: 3 + i * 7, scale: 0.42 })[0]; c.position.set(-4.4 + (i % 4) * 0.55 + (Math.floor(i / 4) % 2) * 0.25, 0, 3.6 + Math.floor(i / 4) * 0.55); c.rotation.y = Math.atan2(-1.8 - c.position.x, 1.6 - c.position.z); tutors.push(c); } }
   tutors.forEach(t => { t.userData.spec; });
   const backpack = group(null); box(0.3, 0.38, 0.14, '#ef8a3c', { parent: backpack, outline: 0.05 }); ds.userData.J.torso.add(backpack); backpack.position.set(0, 0.35, -0.24);
   // летящие листочки (вопросы/ответы) — для дистилляции
@@ -232,7 +234,7 @@ export function stock() {
   const big = screen(scene, 12, 5.4, [0, 4.2, -6], 1280);
   box(12.4, 5.8, 0.3, '#0b0d14', { parent: scene, pos: [0, 4.2, -6.2], outline: 0.01 });
   // бегущая строка
-  const tick = screen(scene, 16, 0.6, [0, 7.6, -6], 2048);
+  const tick = screen(scene, 12.4, 0.5, [0, 1.15, -5.9], 2048);
   // столы трейдеров с мониторами
   const mons = [];
   for (let row = 0; row < 3; row++) for (let i = 0; i < 5; i++) {

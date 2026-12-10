@@ -206,10 +206,10 @@ S.push({ s: at(21, -0.3), scene: 'court', fn(st, lt, k, t) {
 S.push({ s: at(23, -0.3), scene: 'school', fn(st, lt, k, t) {
   st.setDay(clamp(k * 1.4)); st.ds.visible = true; st.rules.visible = false; st.mini.visible = false; st.sheets.visible = false; st.answerBox.visible = false; st.qcloud.forEach(q => q.visible = false);
   st.drawBoard('А ТЫ КАК ДУМАЕШЬ?', 'ПИШИ В КОММЕНТАХ');
-  st.gpt.position.set(-0.5, 0, 0.8); st.gpt.rotation.y = 0; st.ds.position.set(0.5, 0, 0.8); st.ds.rotation.y = 0;
+  st.gpt.position.set(-1.5, 0, 0.8); st.gpt.rotation.y = 0.25; st.ds.position.set(1.5, 0, 0.8); st.ds.rotation.y = -0.25;
   const side = Math.sin(t * 1.2) > 0;
-  act(st.gpt, t, { ...pose(t, 1, { emo: 'smug', look: [side ? 1 : 0, 0], hipY: -0.45, legL: [1.5, 1.5], legR: [1.5, 1.5], armL: [0.6, 0.2, 1.0], armR: [0.6, 0.2, 1.0] }) }, 1);
-  act(st.ds, t, { ...pose(t, 2, { emo: 'smug', look: [side ? 0 : -1, 0], hipY: -0.45, legL: [1.5, 1.5], legR: [1.5, 1.5], armL: [0.6, 0.2, 1.0], armR: [0.6, 0.2, 1.0] }) }, 2);
+  act(st.gpt, t, { ...pose(t, 1, { emo: 'smug', look: [side ? 1 : 0, 0], armL: [0.3, 0.3, 1.6], armR: [0.3, 0.3, 1.6] }) }, 1);
+  act(st.ds, t, { ...pose(t, 2, { emo: 'smug', look: [side ? 0 : -1, 0], armL: [0.3, 0.3, 1.6], armR: [0.3, 0.3, 1.6] }) }, 2);
   camKeys(st.camera, [[0, [0, 1.5, 3.2], [0, 1.3, 0.8]], [0.6, [0, 1.9, 5.5], [0, 2.0, -1]], [1, [-3, 3.0, 8.5], [0, 2.6, -4]]], k);
 }, fadeOut: 1.2 });
 
